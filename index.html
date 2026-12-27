@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MG TECH AI</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <div>MG TECH AI ⚡</div>
+    <div class="header-actions">
+      <button type="button" class="mini-btn" onclick="singSong()">🎵 Song</button>
+      <button type="button" class="mini-btn" onclick="exportPdf()">📄 PDF</button>
+    </div>
+  </header>
+
+  <div id="chat">
+    <div class="msg ai">
+      <p>Vanakkam macha! 😎 <strong>MG TECH AI</strong> ready! Coding, jolly chat, story, paattu, mic voice, PDF export, photo edit—edhu venumnalum kelu!</p>
+    </div>
+  </div>
+
+  <div id="preview-bar" class="hidden">
+    <img id="preview-img" alt="Selected photo">
+    <span id="preview-name">Photo ready</span>
+    <button id="clear-img" type="button" onclick="clearImage()">✕</button>
+  </div>
+
+  <div id="input-area">
+    <label for="imageInput" class="icon-btn" title="Upload Photo">📷</label>
+    <input type="file" id="imageInput" accept="image/*" hidden>
+    <button id="micBtn" type="button" class="icon-btn" title="Voice Input" onclick="toggleMic()">🎤</button>
+    <textarea id="prompt" placeholder="Pesu, code kelu, story/song kelu, or photo edit..."></textarea>
+    <button id="sendBtn" type="button" onclick="sendMessage()">Send</button>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
