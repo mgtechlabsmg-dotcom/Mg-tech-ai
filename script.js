@@ -1,4 +1,4 @@
-const API_KEY = "AQ.Ab8RN6LSJl-3CnNRJXIWp6T28ibYAZXYF2WHqW2r58bJirqVSA";
+const API_KEY = "AQ.Ab8RN6L07cZg1gC6lUI2AjU-jp2B9ABgqwQCO9BEVvAwpWj_eQ";
 const CHAT_MODEL = "gemini-3.5-flash-lite";
 const IMAGE_MODEL = "gemini-3.5-flash-lite";
 
