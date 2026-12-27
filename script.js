@@ -1,6 +1,6 @@
-const API_KEY = "AQ.Ab8RN6L07cZg1gC6lUI2AjU-jp2B9ABgqwQCO9BEVvAwpWj_eQ";
-const CHAT_MODEL = "gemini-3.5-flash-lite";
-const IMAGE_MODEL = "gemini-3.5-flash-lite";
+const STORAGE_KEY = "AQ.Ab8RN6L07cZg1gC6lUI2AjU-jp2B9ABgqwQCO9BEVvAwpWj_eQ";
+const CHAT_MODEL = "gemini-2.5-flash";
+const IMAGE_MODEL = "gemini-2.5-flash";
 
 const SYSTEM_PROMPT = `You are MG TECH AI, a super jolly, witty, friendly Tamil Nadu tech buddy and senior software engineer.
 Rules:
@@ -13,6 +13,23 @@ let selectedImageBase64 = null;
 let selectedImageMime = null;
 let recognition = null;
 let isListening = false;
+
+function getApiKey(forcePrompt = false) {
+  let key = (localStorage.getItem(STORAGE_KEY) || "").trim();
+  if (!key || forcePrompt) {
+    const entered = prompt("Enter your Gemini API key (AIza...):");
+    if (entered && entered.trim()) {
+      key = entered.trim();
+      localStorage.setItem(STORAGE_KEY, key);
+    }
+  }
+  return key;
+}
+
+function resetApiKey() {
+  localStorage.removeItem(STORAGE_KEY);
+  return getApiKey(true);
+}
 
 document.getElementById("imageInput").addEventListener("change", (e) => {
   const file = e.target.files[0];
@@ -125,6 +142,13 @@ async function sendMessage() {
   btn.disabled = true;
 
   const loading = addAiMsg("Thinking macha... ⚡");
+  const apiKey = getApiKey(false);
+  if (!apiKey) {
+    renderAiContent(loading, "API key missing macha. Refresh panni valid AIza key enter pannu.", null);
+    btn.disabled = false;
+    return;
+  }
+
   const useImageModel = isPhotoEditRequest(text) && (imgData || /(generate|create image)/i.test(text));
   const model = useImageModel ? IMAGE_MODEL : CHAT_MODEL;
 
@@ -141,7 +165,7 @@ async function sendMessage() {
 
   try {
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -150,6 +174,9 @@ async function sendMessage() {
     );
     const data = await res.json();
     if (!res.ok) {
+      if (res.status === 401 || res.status === 403) {
+        localStorage.removeItem(STORAGE_KEY);
+      }
       renderAiContent(loading, `HTTP ${res.status}: ${data?.error?.message || "Request failed"}`, null);
       return;
     }
